@@ -1,1 +1,47 @@
+name: CICD
+
+on:
+  workflow_dispatch:
+    inputs:
+      enviroment: 
+        description: This is the environment value where this workflow runs
+        default: 'dev'
+        required: true
+        type: choice
+        options:
+          - dev
+          - prod
+          - staging
+      
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        run: echo "code clone for github repo"
+            
+  build:
+    needs: [code]
+    runs-on: ubuntu-latest
+    steps:
+      - name: build docker container
+        run: echo "Dovker container build"
+    
+  test:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test the container
+        run: echo "Testing the container"
+    
+  deploy:
+    if: inputs.enviroment == 'dev'
+    needs: [build ,test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploying the app
+        run: echo "Docker compose deployed the app"
+  
+    
+
 
